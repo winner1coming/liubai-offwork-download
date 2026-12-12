@@ -1,0 +1,24 @@
+{
+  "product": "留白收工 Windows",
+  "version": "1.1.1",
+  "minimum_windows": "Windows 10 / 11",
+  "architectures": [
+    "x64"
+  ],
+  "app_signature": "unsigned",
+  "network_required": false,
+  "user_settings_bundled": false,
+  "source_commit": "6d776a9b38d6028113d0bfa95cc657498b34418a",
+  "artifacts": [
+    {
+      "file": "Offwork-Windows-1.1.1-x64.exe",
+      "bytes": 12151004,
+      "sha256": "6f672e1a9a8c2899ca4d96d85abe66c9700c7461d8f52703486c7154fe35ead2"
+    },
+    {
+      "file": "Offwork-Windows-1.1.1-x64.zip",
+      "bytes": 11904130,
+      "sha256": "aeb17ef7058ef7be7b6055c8ace004587c6bbbe6d6cef483e1f1b5b390dfdfa2"
+    }
+  ]
+}

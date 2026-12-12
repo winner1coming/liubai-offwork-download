@@ -1,0 +1,32 @@
+{
+  "product": "Offwork / 留白收工",
+  "version": "1.1.1",
+  "channel": "internal",
+  "minimum_macos": "13.0",
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "app_signature": "ad-hoc",
+  "installer_signature": "unsigned",
+  "notarized": false,
+  "network_required": false,
+  "user_settings_bundled": false,
+  "artifacts": [
+    {
+      "file": "Offwork-1.1.1-universal-internal.dmg",
+      "sha256": "89090fa9c6f7793c744188b35c67fb77d743d70da2241523702168aef916c3a4",
+      "bytes": 1647444
+    },
+    {
+      "file": "Offwork-1.1.1-universal-internal.pkg",
+      "sha256": "8a0cc4a7728ccd626846b606fc8359178c0d1e993c810c1825905e2472a44c29",
+      "bytes": 1372672
+    },
+    {
+      "file": "Offwork-1.1.1-universal-internal.zip",
+      "sha256": "a9458487db1cc81132bca0d8871f43f846f79c76114b427d6f8ba7aced3ee113",
+      "bytes": 1367145
+    }
+  ]
+}
