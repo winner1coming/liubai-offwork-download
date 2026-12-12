@@ -8,17 +8,17 @@
   "app_signature": "unsigned",
   "network_required": false,
   "user_settings_bundled": false,
-  "source_commit": "6d776a9b38d6028113d0bfa95cc657498b34418a",
+  "source_commit": "043e96cd107ed4ea754cbb7f6cbaaa3f42377f2a",
   "artifacts": [
     {
       "file": "Offwork-Windows-1.1.1-x64.exe",
-      "bytes": 12151004,
-      "sha256": "6f672e1a9a8c2899ca4d96d85abe66c9700c7461d8f52703486c7154fe35ead2"
+      "bytes": 12152147,
+      "sha256": "84be65b94fc8f395064a9c04c4aac6765d8e0657f774729a9f404b0a779a303f"
     },
     {
       "file": "Offwork-Windows-1.1.1-x64.zip",
-      "bytes": 11904130,
-      "sha256": "aeb17ef7058ef7be7b6055c8ace004587c6bbbe6d6cef483e1f1b5b390dfdfa2"
+      "bytes": 11906078,
+      "sha256": "045f487c27ebaa6741a3e3c853932be603a226db9061b2dfec2b370647d96f73"
     }
   ]
 }

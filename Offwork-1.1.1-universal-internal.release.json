@@ -15,17 +15,17 @@
   "artifacts": [
     {
       "file": "Offwork-1.1.1-universal-internal.dmg",
-      "sha256": "89090fa9c6f7793c744188b35c67fb77d743d70da2241523702168aef916c3a4",
-      "bytes": 1647444
+      "sha256": "261b70748396acb7b3a6d647d8bbb3dc90d596b106f544367208bc667697f92c",
+      "bytes": 1647469
     },
     {
       "file": "Offwork-1.1.1-universal-internal.pkg",
-      "sha256": "8a0cc4a7728ccd626846b606fc8359178c0d1e993c810c1825905e2472a44c29",
-      "bytes": 1372672
+      "sha256": "c6cb3a651a4666342cbd829ec6eda9d5f548755b44f992603f698ffe17b4e655",
+      "bytes": 1372684
     },
     {
       "file": "Offwork-1.1.1-universal-internal.zip",
-      "sha256": "a9458487db1cc81132bca0d8871f43f846f79c76114b427d6f8ba7aced3ee113",
+      "sha256": "e8e9df428000ca38c514ce6c59f6cca896935ba6880192b918f9be564b29c3aa",
       "bytes": 1367145
     }
   ]
