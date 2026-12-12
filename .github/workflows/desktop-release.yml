@@ -1,0 +1,90 @@
+name: Build and publish desktop apps
+on:
+  push:
+    branches: [main]
+    paths: [desktop-sources-1.1.1.b64, .github/workflows/desktop-release.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Unpack source
+        shell: pwsh
+        run: |
+          [IO.File]::WriteAllBytes('source.zip', [Convert]::FromBase64String((Get-Content desktop-sources-1.1.1.b64 -Raw)))
+          Expand-Archive source.zip source
+          Copy-Item ClosingBell.wav source/windows/ClosingBell.wav
+      - name: Install build tools
+        run: python -m pip install pyinstaller==6.16.0 Pillow==12.0.0 tzdata==2025.2
+      - name: Test and package Windows app
+        shell: pwsh
+        run: ./source/windows/build-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: source/windows/build-output/
+  mac:
+    runs-on: macos-14
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack source
+        run: |
+          python3 -c "import base64,pathlib,zipfile,io;zipfile.ZipFile(io.BytesIO(base64.b64decode(pathlib.Path('desktop-sources-1.1.1.b64').read_text()))).extractall('source')"
+          cp ClosingBell.wav source/macos/Resources/ClosingBell.wav
+      - name: Test and package Mac app
+        working-directory: source/macos
+        run: |
+          bash scripts/swift.sh test
+          bash scripts/release.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-release
+          path: source/macos/dist/releases/Offwork-1.1.1-universal-internal.*
+  publish:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+      - name: Prepare verified public files
+        run: |
+          python3 -c "import base64,pathlib,zipfile,io;zipfile.ZipFile(io.BytesIO(base64.b64decode(pathlib.Path('desktop-sources-1.1.1.b64').read_text()))).extractall('source')"
+          cp source/site/* .
+          cp packages/mac-release/* .
+          cp packages/windows-release/* .
+          python3 source/publish_check.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html styles.css app.js README.md Windows安装与使用.html 安装与使用.html Offwork-1.1.1-universal-internal.* Offwork-Windows-1.1.1-x64.* windows-preview.png
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish verified Windows and macOS 1.1.1 downloads'
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy download website
+        id: deployment
+        uses: actions/deploy-pages@v4
