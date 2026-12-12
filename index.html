@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>留白收工 · 给下班，一个盼头</title>
+  <meta name="description" content="清新的 Mac 桌面小挂件：下班倒计时、工资进度、工时本和柔和闭馆铃。免费下载内测版，所有记录保存在本机。">
+  <meta name="theme-color" content="#f2fbf7">
+  <link rel="icon" href="sun.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#" aria-label="留白收工首页"><img src="sun.svg" alt="" width="30" height="30">留白<span>· 收工</span></a>
+    <nav aria-label="主导航"><a href="#preview">看看挂件</a><a href="#worklog">工时本</a><a class="nav-download" href="#download">下载 Mac 版</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">一个小小的 MAC 桌面挂件</p>
+        <h1>把下班，<br><em>放在眼前。</em></h1>
+        <p class="intro">时间慢慢走，努力慢慢累积。<br>抬眼看看倒计时，也记下认真度过的每一天。</p>
+        <div class="hero-actions"><a class="button primary" href="Offwork-1.1.0-universal-internal.dmg" download>下载 Mac 版</a><a class="text-link" href="#preview">先看看演示</a></div>
+        <p class="compat">macOS 13+ · Apple Silicon / Intel · 无需账户</p>
+      </div>
+      <div class="demo-stage" id="preview">
+        <div class="stage-heading"><span>留一点时间，给自己。</span><span class="sample-tag">交互演示 · 示例金额</span></div>
+        <article class="mini-widget" aria-label="收工挂件演示">
+          <div class="widget-top"><span><img src="sun.svg" alt="" width="23" height="23">留白 · 收工</span><a href="#worklog" aria-label="查看工时本">工时本</a></div>
+          <div class="widget-label"><span id="demo-label">距离下班还有</span><span class="phase" id="demo-phase">工作中</span></div>
+          <p class="countdown" id="demo-countdown" aria-live="off">02:17:42</p>
+          <div class="progress" role="progressbar" aria-label="演示工作日进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="71" id="demo-progress"><span></span></div>
+          <p class="widget-caption" id="demo-caption">18:00 收工 · 慢慢来，也在向前</p>
+          <dl class="earnings"><div><dt>今日已赚</dt><dd><small>¥</small> <span id="demo-today">582.90</span></dd></div><div><dt>本月已赚</dt><dd><small>¥</small> <span id="demo-month">3,035.08</span></dd></div></dl>
+          <div class="widget-bottom"><span>按排班预估 · 本机保存</span><button type="button" id="demo-punch">演示下班打卡</button></div>
+        </article>
+        <div class="demo-controls"><button type="button" id="demo-jump">跳到下班</button><button type="button" id="demo-reset">重置演示</button><button type="button" id="demo-privacy" aria-pressed="false">隐藏金额</button></div>
+        <p class="demo-note" id="demo-status" role="status">示例月薪 ¥18,800，按 23 个工作日折算。不会读取你的工资。</p>
+      </div>
+    </section>
+    <section class="quiet-strip wrap" aria-label="功能概览"><p><strong>看时间</strong>下班倒计时，轻轻放在桌面一角。</p><p><strong>记工时</strong>一键打卡，忘记了也可以补录。</p><p><strong>听收工</strong>到点响一段柔和的闭馆铃。</p></section>
+    <section class="ledger-section wrap" id="worklog">
+      <div class="ledger-copy"><p class="eyebrow">把每一天，认真收好</p><h2>你的工时，<br>有一本小小的账。</h2><p>在挂件上点一下上班、再点一下下班。记录会留在工时本里，按月看天数和有效工时，也能修改、补录或导出 CSV。</p><ul class="plain-list"><li>休息时段自动扣除，跨夜班也能记录。</li><li>工资进度可选按排班或实际打卡估算。</li><li>记录和工资都在本机，无需注册。</li></ul><button class="button soft" id="listen-bell" type="button">试听闭馆铃</button><span class="audio-status" id="audio-status" role="status"></span></div>
+      <figure class="ledger-figure"><img src="worklog.png" alt="留白收工工时本示例：按月展示上下班时间、有效工时，支持补录和导出" width="600" height="650" loading="lazy"><figcaption>原生 Mac 界面 · 图中为示例记录</figcaption></figure>
+    </section>
+    <section class="download-section" id="download"><div class="wrap download-inner">
+      <div><p class="eyebrow">带回你的桌面</p><h2>从今天开始，<br>给下班一个盼头。</h2><p>留白收工 1.1.0 内测版 · macOS 13 或更新版本</p><p class="release-note">Apple Silicon 与 Intel 通用安装包。当前为未公证内测版。</p></div>
+      <div class="download-panel">
+        <a class="button primary full" href="Offwork-1.1.0-universal-internal.dmg" download>下载 DMG <span class="file-size">1.5 MB</span></a>
+        <div class="alternative-downloads"><a href="Offwork-1.1.0-universal-internal.zip" download>ZIP 压缩包</a><span>·</span><a href="Offwork-1.1.0-universal-internal.pkg" download>PKG 安装向导</a></div>
+        <p>打开 DMG，把 Offwork.app 拖入“应用程序”，再点齿轮设置月薪和工作时间。</p>
+        <a class="checksum" href="Offwork-1.1.0-universal-internal.sha256" download>下载 SHA-256 校验文件</a>
+      </div>
+    </div></section>
+    <section class="faq wrap" aria-label="常见问题"><h2>开始之前，你可能想知道</h2>
+      <details><summary>工资是怎么计算的？</summary><p>日薪按“月薪 ÷ 当月排班天数”折算，再按有效工时估算。可以选择按排班或按打卡记录计算，每日收入不超过日薪。节假日、请假、税费与加班倍率未单独计算，金额只作进度参考。</p></details>
+      <details><summary>首次打开提示无法验证开发者？</summary><p>目前没有 Developer ID 发行签名和 Apple 公证。请先确认下载来源可信，再根据 macOS 提示由你本人操作；受管理设备请遵循组织策略。内测版不保证能在所有受管 Mac 上运行。</p></details>
+      <details><summary>记录会上传吗？</summary><p>应用无需联网，工资和工时只保存在当前 Mac 用户下。网页演示使用固定示例数据，不记录你的工资。安装包不包含任何人的工资或工时记录。</p></details>
+      <details><summary>下班铃会一直响吗？</summary><p>不会。铃声约 7 秒，每个工作日到点只提醒一次，音量和开关都可设置。启动时不补响；休眠后晚醒超过一分钟，也不会补放。</p></details>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><a class="brand" href="#"><img src="sun.svg" alt="" width="24" height="24">留白 · 收工</a><p>给重要的事一点位置，也给生活一点时间。</p><a href="安装与使用.html">安装与使用说明</a></footer>
+  <audio id="closing-bell" src="ClosingBell.wav" preload="none"></audio>
+</body></html>
