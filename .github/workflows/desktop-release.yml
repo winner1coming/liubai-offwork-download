@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONUTF8: '1'
 concurrency:
   group: desktop-release
   cancel-in-progress: false
@@ -35,7 +37,7 @@ jobs:
           name: windows-release
           path: source/windows/build-output/
   mac:
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
